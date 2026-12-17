@@ -132,8 +132,8 @@ def find_text(t):
     return None
 
 
-def pick(label):
-    for current in ("Très facile", "Facile", "Normal", "Difficile", "Très difficile"):
+def pick(label, currents=("Très facile", "Facile", "Normal", "Difficile", "Très difficile")):
+    for current in currents:
         xy = find_text(current)
         if xy:
             tap(xy, 1.5)
@@ -147,21 +147,41 @@ def pick(label):
 def ratings(n):
     rs, v = [], views()
     for _ in range(n):
-        tap(v["disc_next"], 3)
+        tap(v["disc_next"], 5)
         rs.append(int(state().get("rating", 0)))
     return rs
 
 
+time.sleep(70)   # Lichess allows only so many requests: let it rest before these checks
 try:
     pick("Très facile")
     shot("10_tres_facile")
-    easy = ratings(4)
+    easy = ratings(3)
+    time.sleep(30)
     pick("Très difficile")
     shot("11_tres_difficile")
-    hard = ratings(4)
-    check(sum(easy) / 4 < sum(hard) / 4, "difficulté : très facile %s plus bas que très difficile %s" % (easy, hard))
+    hard = ratings(3)
+    check(sum(easy) / 3 < sum(hard) / 3, "difficulté : très facile %s plus bas que très difficile %s" % (easy, hard))
 except Exception as e:
     check(False, "test de difficulté : %r" % e)
+
+with open(f"{OUT}/rapport.txt", "w") as f:
+    f.write("\n".join(report) + "\n")
+
+# 8. Opening: Italian game puzzles come.
+time.sleep(30)
+try:
+    pick("Partie italienne", ("Toutes",))
+    shot("12_italienne")
+    urls = set()
+    v = views()
+    for _ in range(3):
+        tap(v["disc_next"], 5)
+        urls.add(state().get("url"))
+    shot("13_italienne_suivant")
+    check(len(urls) >= 2 and "none" not in urls, "ouverture : des problèmes de partie italienne arrivent (%d différents)" % len(urls))
+except Exception as e:
+    check(False, "test d'ouverture : %r" % e)
 
 with open(f"{OUT}/rapport.txt", "w") as f:
     f.write("\n".join(report) + "\n")

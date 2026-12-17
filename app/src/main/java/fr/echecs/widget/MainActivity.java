@@ -60,26 +60,13 @@ public class MainActivity extends Activity {
             col.addView(add);
         }
 
-        // The difficulty of the puzzles to come.
-        TextView level = new TextView(this);
-        level.setText("Difficulté");
-        level.setTextSize(16);
-        level.setTextColor(getColor(R.color.ink));
-        level.setTypeface(level.getTypeface(), android.graphics.Typeface.BOLD);
-        level.setPadding(0, dp(20), 0, dp(4));
-        col.addView(level);
-        Spinner pick = new Spinner(this);
-        ArrayAdapter<String> labels = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, Puzzle.LABELS);
-        labels.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        pick.setAdapter(labels);
-        pick.setSelection(java.util.Arrays.asList(Puzzle.LEVELS).indexOf(Puzzle.difficulty(this)));
-        pick.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override public void onItemSelected(AdapterView<?> parent, android.view.View v, int pos, long id) {
-                if (!Puzzle.LEVELS[pos].equals(Puzzle.difficulty(MainActivity.this))) ChessWidget.setDifficulty(getApplicationContext(), Puzzle.LEVELS[pos]);
-            }
-            @Override public void onNothingSelected(AdapterView<?> parent) { }
-        });
-        col.addView(pick, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(48)));
+        // The puzzles to come: their difficulty and their opening, side by side.
+        LinearLayout choices = new LinearLayout(this);
+        choices.setOrientation(LinearLayout.HORIZONTAL);
+        choices.setPadding(0, dp(16), 0, 0);
+        addChoice(choices, "Difficulté", "difficulty", Puzzle.LEVELS, Puzzle.LABELS, Puzzle.difficulty(this));
+        addChoice(choices, "Ouverture", "opening", Puzzle.OPENINGS, Puzzle.OPENING_LABELS, Puzzle.opening(this));
+        col.addView(choices);
 
         // The widget itself, when the system lets this app show it (granted in the emulator test).
         host = new AppWidgetHost(getApplicationContext(), 4242);
@@ -91,6 +78,31 @@ public class MainActivity extends Activity {
         int[] ids = mgr.getAppWidgetIds(provider);
         if (ids.length > 0)
             sendBroadcast(new Intent(AppWidgetManager.ACTION_APPWIDGET_UPDATE).setComponent(provider).putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids));
+    }
+
+    private void addChoice(LinearLayout row, String title, String key, String[] values, String[] labels, String current) {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        TextView label = new TextView(this);
+        label.setText(title);
+        label.setTextSize(16);
+        label.setTextColor(getColor(R.color.ink));
+        label.setTypeface(label.getTypeface(), android.graphics.Typeface.BOLD);
+        box.addView(label);
+        Spinner pick = new Spinner(this);
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, labels);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        pick.setAdapter(adapter);
+        pick.setSelection(Math.max(0, java.util.Arrays.asList(values).indexOf(current)));
+        pick.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override public void onItemSelected(AdapterView<?> parent, android.view.View v, int pos, long id) {
+                String now = getSharedPreferences("game", MODE_PRIVATE).getString(key, values[key.equals("difficulty") ? 2 : 0]);
+                if (!values[pos].equals(now)) ChessWidget.setChoice(getApplicationContext(), key, values[pos]);
+            }
+            @Override public void onNothingSelected(AdapterView<?> parent) { }
+        });
+        box.addView(pick, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(48)));
+        row.addView(box, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
     }
 
     private void addHosted(LinearLayout col, AppWidgetManager mgr, ComponentName provider, String key, int w, int h) {

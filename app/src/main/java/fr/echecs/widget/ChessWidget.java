@@ -64,7 +64,7 @@ public class ChessWidget extends AppWidgetProvider {
             }
             g.save(c);
             log(g);
-            low = g.queue.size() < 3;
+            low = g.queue.size() < 2;
         }
         renderAll(c);
         if (!needFetch && !low) return;
@@ -82,17 +82,17 @@ public class ChessWidget extends AppWidgetProvider {
                             g.save(c); log(g);
                         }
                         renderAll(c);
-                    } catch (Exception e) { Log.w(TAG, "next: " + e); }
+                    } catch (Exception e) { Log.w(TAG, "next: " + e); busyNotice(c, e); }
                 }
-                topUp(c, 6);
+                topUp(c, 4);
             } finally { pr.finish(); }
         });
     }
 
     /** The daily puzzle, then puzzles kept ready, so the next one shows at once. */
     static void refresh(Context c) {
-        // The daily puzzle has its own level: it comes only with the normal difficulty.
-        if (Puzzle.difficulty(c).equals("normal")) try {
+        // The daily puzzle has its own level and opening: it comes only with the default choices.
+        if (Puzzle.plain(c)) try {
             Puzzle d = Puzzle.fetch(Puzzle.DAILY);
             synchronized (LOCK) {
                 Game g = Game.load(c);
@@ -108,12 +108,13 @@ public class ChessWidget extends AppWidgetProvider {
             synchronized (LOCK) { Game g = Game.load(c); if (g.p == null) { g.error = true; g.save(c); } }
         }
         renderAll(c);
-        topUp(c, 6);
+        topUp(c, 4);
     }
 
     static void topUp(Context c, int n) {
         for (int i = 0; i < n + 2; i++) {
             synchronized (LOCK) { if (Game.load(c).queue.size() >= n) break; }
+            if (i > 0) try { Thread.sleep(800); } catch (InterruptedException ignored) { }   // spaced out, as Lichess asks
             try {
                 Puzzle q = Puzzle.fetch(Puzzle.nextUrl(c));
                 boolean shown = false;
@@ -127,9 +128,16 @@ public class ChessWidget extends AppWidgetProvider {
         synchronized (LOCK) { log(Game.load(c)); }
     }
 
-    /** A new difficulty: the puzzles kept ready go, new ones come; an untouched puzzle in play is replaced at once. */
-    static void setDifficulty(Context c, String d) {
-        c.getSharedPreferences("game", Context.MODE_PRIVATE).edit().putString("difficulty", d).commit();
+    /** Lichess asked to wait: the widget says so, instead of doing nothing. */
+    static void busyNotice(Context c, Exception e) {
+        if (!(e instanceof Puzzle.Busy)) return;
+        synchronized (LOCK) { Game g = Game.load(c); g.msg = "busy"; g.save(c); }
+        renderAll(c);
+    }
+
+    /** A new difficulty or opening: the puzzles kept ready go, new ones come; an untouched puzzle in play is replaced at once. */
+    static void setChoice(Context c, String key, String value) {
+        c.getSharedPreferences("game", Context.MODE_PRIVATE).edit().putString(key, value).commit();
         IO.execute(() -> {
             synchronized (LOCK) { Game g = Game.load(c); g.queue.clear(); g.save(c); }
             try {
@@ -140,8 +148,8 @@ public class ChessWidget extends AppWidgetProvider {
                     g.save(c); log(g);
                 }
                 renderAll(c);
-            } catch (Exception e) { Log.w(TAG, "difficulty: " + e); }
-            topUp(c, 6);
+            } catch (Exception e) { Log.w(TAG, "choice: " + e); busyNotice(c, e); }
+            topUp(c, 4);
         });
     }
 
@@ -253,7 +261,7 @@ public class ChessWidget extends AppWidgetProvider {
         String goal = p == null ? "Problème du jour" : p.mate ? "Mat en " + N : "En " + count(N, "coup");
         String sub = p == null ? goal : done ? (g.misses > 0 ? count(g.misses, "erreur") : "Sans erreur")
                 : "miss".equals(g.msg) ? "Non, réessaie" : "ok".equals(g.msg) && k > 0 ? "Puis " + frMove(p, k - 1)
-                : "solved".equals(g.msg) ? "Bravo ! " + goal : goal;
+                : "solved".equals(g.msg) ? "Bravo ! " + goal : "busy".equals(g.msg) ? "Lichess est occupé, réessaie dans 1 min" : goal;
         String title = (p != null && p.rating > 0 ? "Niveau " + p.rating : "Échecs") + (g.solved > 0 ? " · " + count(g.solved, "résolu") : "");
         List<Integer> targets = live && g.sel >= 0 ? Chess.movesFrom(view, g.sel) : new ArrayList<>();
 
@@ -296,7 +304,7 @@ public class ChessWidget extends AppWidgetProvider {
         rv.setOnClickPendingIntent(R.id.pill_next, nextPi);
 
         if (f.equals("small")) {
-            String top = "miss".equals(g.msg) ? "Raté" : "solved".equals(g.msg) ? "Bravo" : "ok".equals(g.msg) && !done && k > 0 ? frMove(p, k - 1)
+            String top = "miss".equals(g.msg) ? "Raté" : "busy".equals(g.msg) ? "Patiente" : "solved".equals(g.msg) ? "Bravo" : "ok".equals(g.msg) && !done && k > 0 ? frMove(p, k - 1)
                     : p == null ? (g.error ? "Erreur" : "Attends") : done ? "Résolu" : solver == 'w' ? "Blancs" : "Noirs";
             float bs = Math.max(40, Math.min(IW, IH - 56));
             text(rv, R.id.title, null, 15);
