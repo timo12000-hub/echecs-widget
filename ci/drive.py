@@ -180,10 +180,12 @@ try:
 except Exception as e:
     check(False, "test de difficulté : %r" % e)
 
+time.sleep(75)   # past the minute Lichess may ask to wait
 try:
     pick("Partie italienne", ("Toutes",))
     shot("12_italienne")
-    check(len(fetched("angle=Italian_Game")) > 0, "partie italienne : l'appli demande angle=Italian_Game à Lichess (%s)" % fetched("angle=Italian_Game")[:1])
+    time.sleep(5)
+    check(any(l.endswith("200") for l in fetched("angle=Italian_Game")), "partie italienne : l'appli demande angle=Italian_Game à Lichess et reçoit un problème (%s)" % fetched("angle=Italian_Game")[:1])
 except Exception as e:
     check(False, "test d'ouverture : %r" % e)
 
