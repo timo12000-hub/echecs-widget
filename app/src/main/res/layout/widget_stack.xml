@@ -298,7 +298,7 @@
             <TextView android:id="@+id/hist_below_label" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="@color/soft" android:maxLines="1" />
             <ImageView android:id="@+id/hist_below_img" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:importantForAccessibility="no" />
         </LinearLayout>
-    <View android:id="@+id/spacer" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+    <FrameLayout android:id="@+id/spacer" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
         <LinearLayout android:id="@+id/controls_row" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
             <TextView android:id="@+id/pill_main" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:gravity="center" android:background="@drawable/pill_accent" android:textColor="@color/on_accent" android:textSize="15sp" android:textStyle="bold" android:maxLines="1" />
             <FrameLayout android:id="@+id/disc_next" android:layout_width="40dp" android:layout_height="40dp" android:layout_marginStart="8dp" android:background="@drawable/disc_box" android:contentDescription="Autre problème">
