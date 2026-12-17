@@ -3,6 +3,8 @@
 set -x
 OUT=ci/out; mkdir -p $OUT
 PKG=fr.echecs.widget
+adb shell settings put global hide_error_dialogs 1
+adb shell settings put global anr_show_background 0
 adb install -r ci/app.apk
 adb shell appwidget grantbind --package $PKG --user 0
 adb logcat -c

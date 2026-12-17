@@ -26,9 +26,24 @@ def state():
     return dict(re.findall(r"(\w+)=(\S+)", lines[-1]))
 
 
+def dismiss_anr():
+    """The test emulator is slow: close an "isn't responding" box of another app if it shows."""
+    for _ in range(3):
+        sh("shell", "uiautomator", "dump", "/sdcard/ui.xml")
+        sh("pull", "/sdcard/ui.xml", f"{OUT}/ui.xml")
+        hit = None
+        for node in ET.parse(f"{OUT}/ui.xml").iter("node"):
+            if node.get("text") == "Wait":
+                hit = node
+        if hit is None:
+            return
+        x1, y1, x2, y2 = map(int, re.findall(r"\d+", hit.get("bounds")))
+        sh("shell", "input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2))
+        time.sleep(2)
+
+
 def views():
-    sh("shell", "uiautomator", "dump", "/sdcard/ui.xml")
-    sh("pull", "/sdcard/ui.xml", f"{OUT}/ui.xml")
+    dismiss_anr()
     found = {}
     for node in ET.parse(f"{OUT}/ui.xml").iter("node"):
         rid = node.get("resource-id", "")
