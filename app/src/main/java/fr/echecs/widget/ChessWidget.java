@@ -279,7 +279,7 @@ public class ChessWidget extends AppWidgetProvider {
         if (f.equals("small")) {
             String top = "miss".equals(g.msg) ? "Raté" : "solved".equals(g.msg) ? "Bravo" : "ok".equals(g.msg) && !done && k > 0 ? frMove(p, k - 1)
                     : p == null ? (g.error ? "Erreur" : "Attends") : done ? "Résolu" : solver == 'w' ? "Blancs" : "Noirs";
-            float bs = Math.max(40, Math.min(IW, IH - 52));
+            float bs = Math.max(40, Math.min(IW, IH - 56));
             text(rv, R.id.title, null, 15);
             text(rv, R.id.who, top, 17);
             text(rv, R.id.sub, null, 15);
@@ -314,7 +314,7 @@ public class ChessWidget extends AppWidgetProvider {
         } else {   // tall and large
             float high = f.equals("large") ? 44 : 40;
             boolean showTitle = IW >= 200 && (!f.equals("large") || IH >= 400);
-            float headH = ((showTitle ? 22 : 0) + 28 + 22) * fs, foot = IW >= 150 * fs ? high : 2 * high + 8;
+            float headH = ((showTitle ? 24 : 0) + 30 + 26) * fs, foot = (IW >= 150 * fs ? high : 2 * high + 8) + 8;
             float avail = IH - headH - 12 - 12 - foot;
             text(rv, R.id.title, showTitle ? title : null, 15);
             text(rv, R.id.who, who, 20);
