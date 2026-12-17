@@ -74,7 +74,7 @@ public class ChessWidget extends AppWidgetProvider {
             try {
                 if (fetchNow) {
                     try {
-                        Puzzle q = Puzzle.fetch(Puzzle.NEXT);
+                        Puzzle q = Puzzle.fetch(Puzzle.nextUrl(c));
                         synchronized (LOCK) {
                             Game g = Game.load(c);
                             g.p = q; g.fresh();
@@ -91,7 +91,8 @@ public class ChessWidget extends AppWidgetProvider {
 
     /** The daily puzzle, then puzzles kept ready, so the next one shows at once. */
     static void refresh(Context c) {
-        try {
+        // The daily puzzle has its own level: it comes only with the normal difficulty.
+        if (Puzzle.difficulty(c).equals("normal")) try {
             Puzzle d = Puzzle.fetch(Puzzle.DAILY);
             synchronized (LOCK) {
                 Game g = Game.load(c);
@@ -114,7 +115,7 @@ public class ChessWidget extends AppWidgetProvider {
         for (int i = 0; i < n + 2; i++) {
             synchronized (LOCK) { if (Game.load(c).queue.size() >= n) break; }
             try {
-                Puzzle q = Puzzle.fetch(Puzzle.NEXT);
+                Puzzle q = Puzzle.fetch(Puzzle.nextUrl(c));
                 boolean shown = false;
                 synchronized (LOCK) {
                     Game g = Game.load(c);
@@ -124,6 +125,24 @@ public class ChessWidget extends AppWidgetProvider {
             } catch (Exception e) { Log.w(TAG, "topUp: " + e); break; }
         }
         synchronized (LOCK) { log(Game.load(c)); }
+    }
+
+    /** A new difficulty: the puzzles kept ready go, new ones come; an untouched puzzle in play is replaced at once. */
+    static void setDifficulty(Context c, String d) {
+        c.getSharedPreferences("game", Context.MODE_PRIVATE).edit().putString("difficulty", d).commit();
+        IO.execute(() -> {
+            synchronized (LOCK) { Game g = Game.load(c); g.queue.clear(); g.save(c); }
+            try {
+                Puzzle q = Puzzle.fetch(Puzzle.nextUrl(c));
+                synchronized (LOCK) {
+                    Game g = Game.load(c);
+                    if (g.p == null || g.done() || (g.step == 0 && g.misses == 0)) { g.p = q; g.fresh(); g.error = false; } else g.queue.add(0, q);
+                    g.save(c); log(g);
+                }
+                renderAll(c);
+            } catch (Exception e) { Log.w(TAG, "difficulty: " + e); }
+            topUp(c, 6);
+        });
     }
 
     static void renderAll(Context c) {
@@ -361,7 +380,7 @@ public class ChessWidget extends AppWidgetProvider {
     static void log(Game g) {
         StringBuilder s = new StringBuilder("STATE");
         Puzzle p = g.p;
-        s.append(" url=").append(p != null ? p.url : "none").append(" step=").append(g.step).append(" sel=").append(g.sel)
+        s.append(" url=").append(p != null ? p.url : "none").append(" rating=").append(p != null ? p.rating : 0).append(" step=").append(g.step).append(" sel=").append(g.sel)
                 .append(" misses=").append(g.misses).append(" msg=").append(g.msg).append(" hint=").append(g.hint)
                 .append(" solved=").append(g.solved).append(" queue=").append(g.queue.size()).append(" results=");
         for (int r : g.results) s.append(r);

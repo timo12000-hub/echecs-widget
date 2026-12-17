@@ -15,6 +15,18 @@ import java.util.List;
 final class Puzzle {
     static final String DAILY = "https://lichess.org/api/puzzle/daily";
     static final String NEXT = "https://lichess.org/api/puzzle/next";
+    // The difficulty chosen in the app, as Lichess names it (relative to a 1500 rating when not signed in).
+    static final String[] LEVELS = {"easiest", "easier", "normal", "harder", "hardest"};
+    static final String[] LABELS = {"Très facile", "Facile", "Normal", "Difficile", "Très difficile"};
+
+    static String difficulty(android.content.Context c) {
+        return c.getSharedPreferences("game", android.content.Context.MODE_PRIVATE).getString("difficulty", "normal");
+    }
+
+    static String nextUrl(android.content.Context c) {
+        String d = difficulty(c);
+        return d.equals("normal") ? NEXT : NEXT + "?difficulty=" + d;
+    }
 
     int rating;
     String url;

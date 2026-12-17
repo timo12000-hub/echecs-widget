@@ -11,7 +11,10 @@ import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.TypedValue;
 import android.view.Gravity;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.Spinner;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -32,7 +35,7 @@ public class MainActivity extends Activity {
         scroll.setBackgroundColor(getColor(R.color.ground));
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
-        col.setPadding(dp(24), dp(48), dp(24), dp(24));
+        col.setPadding(dp(24), dp(24), dp(24), dp(24));
         scroll.addView(col);
 
         TextView title = new TextView(this);
@@ -43,8 +46,8 @@ public class MainActivity extends Activity {
         col.addView(title);
 
         TextView text = new TextView(this);
-        text.setText("Un problème d'échecs Lichess à jouer sur ton écran d'accueil. Touche une pièce puis sa case d'arrivée. "
-                + "Pour l'ajouter : appui long sur l'écran d'accueil, Widgets, Échecs. Ou touche le bouton.");
+        text.setText("Un problème d'échecs Lichess sur ton écran d'accueil : touche une pièce puis sa case. "
+                + "Pour l'ajouter : appui long sur l'écran d'accueil, Widgets, Échecs.");
         text.setTextSize(16);
         text.setTextColor(getColor(R.color.soft));
         text.setPadding(0, dp(8), 0, dp(16));
@@ -57,9 +60,30 @@ public class MainActivity extends Activity {
             col.addView(add);
         }
 
+        // The difficulty of the puzzles to come.
+        TextView level = new TextView(this);
+        level.setText("Difficulté");
+        level.setTextSize(16);
+        level.setTextColor(getColor(R.color.ink));
+        level.setTypeface(level.getTypeface(), android.graphics.Typeface.BOLD);
+        level.setPadding(0, dp(20), 0, dp(4));
+        col.addView(level);
+        Spinner pick = new Spinner(this);
+        ArrayAdapter<String> labels = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, Puzzle.LABELS);
+        labels.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        pick.setAdapter(labels);
+        pick.setSelection(java.util.Arrays.asList(Puzzle.LEVELS).indexOf(Puzzle.difficulty(this)));
+        pick.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override public void onItemSelected(AdapterView<?> parent, android.view.View v, int pos, long id) {
+                if (!Puzzle.LEVELS[pos].equals(Puzzle.difficulty(MainActivity.this))) ChessWidget.setDifficulty(getApplicationContext(), Puzzle.LEVELS[pos]);
+            }
+            @Override public void onNothingSelected(AdapterView<?> parent) { }
+        });
+        col.addView(pick, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(48)));
+
         // The widget itself, when the system lets this app show it (granted in the emulator test).
         host = new AppWidgetHost(getApplicationContext(), 4242);
-        addHosted(col, mgr, provider, "big", 340, 440);
+        addHosted(col, mgr, provider, "big", 340, 420);
         addHosted(col, mgr, provider, "small", 180, 200);
         setContentView(scroll);
 

@@ -25,6 +25,11 @@ jobs:
           mkdir -p ci/out
           gradle :app:assembleDebug --no-daemon 2>&1 | tee ci/out/build.txt
           cp app/build/outputs/apk/debug/app-debug.apk ci/app.apk
+      - name: Difficulté côté Lichess
+        run: |
+          for d in easiest hardest; do for i in 1 2 3 4; do
+            curl -s -A "EchecsWidget/1.0" "https://lichess.org/api/puzzle/next?difficulty=$d" | python3 -c "import sys,json;print('$d', json.load(sys.stdin)['puzzle']['rating'])" || echo "$d erreur"; sleep 1
+          done; done | tee ci/out/difficulte_api.txt
       - name: Activer KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules

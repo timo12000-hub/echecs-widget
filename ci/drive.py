@@ -120,3 +120,48 @@ check(state().get("url") != u, "la flèche passe à un autre problème")
 
 with open(f"{OUT}/rapport.txt", "w") as f:
     f.write("\n".join(report) + "\n")
+
+# 7. Difficulty: very easy, then very hard; the puzzles that come follow it.
+def find_text(t):
+    sh("shell", "uiautomator", "dump", "/sdcard/ui.xml")
+    sh("pull", "/sdcard/ui.xml", f"{OUT}/ui_diff.xml")
+    for node in ET.parse(f"{OUT}/ui_diff.xml").iter("node"):
+        if node.get("text") == t:
+            x1, y1, x2, y2 = map(int, re.findall(r"\d+", node.get("bounds")))
+            return ((x1 + x2) // 2, (y1 + y2) // 2)
+    return None
+
+
+def pick(label):
+    for current in ("Très facile", "Facile", "Normal", "Difficile", "Très difficile"):
+        xy = find_text(current)
+        if xy:
+            tap(xy, 1.5)
+            break
+    xy = find_text(label)
+    check(xy is not None, "le choix « %s » est proposé" % label)
+    if xy:
+        tap(xy, 12)
+
+
+def ratings(n):
+    rs, v = [], views()
+    for _ in range(n):
+        tap(v["disc_next"], 3)
+        rs.append(int(state().get("rating", 0)))
+    return rs
+
+
+try:
+    pick("Très facile")
+    shot("10_tres_facile")
+    easy = ratings(4)
+    pick("Très difficile")
+    shot("11_tres_difficile")
+    hard = ratings(4)
+    check(sum(easy) / 4 < sum(hard) / 4, "difficulté : très facile %s plus bas que très difficile %s" % (easy, hard))
+except Exception as e:
+    check(False, "test de difficulté : %r" % e)
+
+with open(f"{OUT}/rapport.txt", "w") as f:
+    f.write("\n".join(report) + "\n")
