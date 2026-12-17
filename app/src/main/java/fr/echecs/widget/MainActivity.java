@@ -60,18 +60,22 @@ public class MainActivity extends Activity {
             col.addView(add);
         }
 
-        // The puzzles to come: their difficulty and their opening, side by side.
-        LinearLayout choices = new LinearLayout(this);
-        choices.setOrientation(LinearLayout.HORIZONTAL);
-        choices.setPadding(0, dp(16), 0, 0);
-        addChoice(choices, "Difficulté", "difficulty", Puzzle.LEVELS, Puzzle.LABELS, Puzzle.difficulty(this));
-        addChoice(choices, "Ouverture", "opening", Puzzle.OPENINGS, Puzzle.OPENING_LABELS, Puzzle.opening(this));
-        col.addView(choices);
-
         // The widget itself, when the system lets this app show it (granted in the emulator test).
         host = new AppWidgetHost(getApplicationContext(), 4242);
         addHosted(col, mgr, provider, "big", 340, 420);
         addHosted(col, mgr, provider, "small", 180, 200);
+
+        // The puzzles to come: difficulty and color side by side, then the opening (a long list that scrolls).
+        LinearLayout choices = new LinearLayout(this);
+        choices.setOrientation(LinearLayout.HORIZONTAL);
+        choices.setPadding(0, dp(16), 0, 0);
+        addChoice(choices, "Difficulté", "difficulty", Puzzle.LEVELS, Puzzle.LABELS, "normal", false);
+        addChoice(choices, "Camp", "color", Puzzle.COLORS, Puzzle.COLOR_LABELS, "", false);
+        col.addView(choices);
+        LinearLayout opening = new LinearLayout(this);
+        opening.setPadding(0, dp(12), 0, 0);
+        addChoice(opening, "Ouverture", "opening", Puzzle.OPENINGS, Puzzle.OPENING_LABELS, "", true);
+        col.addView(opening);
         setContentView(scroll);
 
         // Load the puzzles now.
@@ -80,7 +84,8 @@ public class MainActivity extends Activity {
             sendBroadcast(new Intent(AppWidgetManager.ACTION_APPWIDGET_UPDATE).setComponent(provider).putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids));
     }
 
-    private void addChoice(LinearLayout row, String title, String key, String[] values, String[] labels, String current) {
+    private void addChoice(LinearLayout row, String title, String key, String[] values, String[] labels, String fallback, boolean dialog) {
+        String current = getSharedPreferences("game", MODE_PRIVATE).getString(key, fallback);
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         TextView label = new TextView(this);
@@ -89,14 +94,28 @@ public class MainActivity extends Activity {
         label.setTextColor(getColor(R.color.ink));
         label.setTypeface(label.getTypeface(), android.graphics.Typeface.BOLD);
         box.addView(label);
-        Spinner pick = new Spinner(this);
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, labels);
+        // A long list opens in a window that scrolls; its headings ("#") cannot be picked.
+        Spinner pick = dialog ? new Spinner(this, Spinner.MODE_DIALOG) : new Spinner(this);
+        if (dialog) pick.setPrompt(title);
+        ArrayAdapter<String> adapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, labels) {
+            @Override public boolean areAllItemsEnabled() { return false; }
+            @Override public boolean isEnabled(int pos) { return !values[pos].startsWith("#"); }
+            @Override public android.view.View getDropDownView(int pos, android.view.View v, android.view.ViewGroup parent) {
+                TextView t = (TextView) super.getDropDownView(pos, null, parent);
+                boolean head = values[pos].startsWith("#");
+                t.setTypeface(null, head ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
+                t.setAlpha(head ? 0.6f : 1f);
+                if (head) t.setText(labels[pos].toUpperCase());
+                return t;
+            }
+        };
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         pick.setAdapter(adapter);
         pick.setSelection(Math.max(0, java.util.Arrays.asList(values).indexOf(current)));
         pick.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override public void onItemSelected(AdapterView<?> parent, android.view.View v, int pos, long id) {
-                String now = getSharedPreferences("game", MODE_PRIVATE).getString(key, values[key.equals("difficulty") ? 2 : 0]);
+                if (values[pos].startsWith("#")) return;
+                String now = getSharedPreferences("game", MODE_PRIVATE).getString(key, fallback);
                 if (!values[pos].equals(now)) ChessWidget.setChoice(getApplicationContext(), key, values[pos]);
             }
             @Override public void onNothingSelected(AdapterView<?> parent) { }

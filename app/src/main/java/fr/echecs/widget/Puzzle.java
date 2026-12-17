@@ -19,27 +19,66 @@ final class Puzzle {
     static final String[] LEVELS = {"easiest", "easier", "normal", "harder", "hardest"};
     static final String[] LABELS = {"Très facile", "Facile", "Normal", "Difficile", "Très difficile"};
 
-    // Puzzles from one opening, as Lichess names its opening families ("" is all of them).
-    static final String[] OPENINGS = {"", "Italian_Game", "Ruy_Lopez", "Sicilian_Defense", "French_Defense", "Caro-Kann_Defense",
-            "Scandinavian_Defense", "Scotch_Game", "Queens_Gambit_Declined", "Kings_Indian_Defense", "English_Opening"};
-    static final String[] OPENING_LABELS = {"Toutes", "Partie italienne", "Partie espagnole", "Défense sicilienne", "Défense française", "Caro-Kann",
-            "Défense scandinave", "Partie écossaise", "Gambit dame refusé", "Défense est-indienne", "Partie anglaise"};
+    // Puzzles from one opening, as Lichess names its opening families (those with 1,000 puzzles or more).
+    // "" is all of them; a value that starts with "#" is a heading of the list, not a choice.
+    static final String[][] OPENING_LIST = {
+            {"", "Toutes"},
+            {"#w", "Ouvertures des Blancs"},
+            {"Italian_Game", "Partie italienne"}, {"Ruy_Lopez", "Partie espagnole"}, {"Scotch_Game", "Partie écossaise"},
+            {"Vienna_Game", "Partie viennoise"}, {"Four_Knights_Game", "Partie des quatre cavaliers"}, {"Three_Knights_Opening", "Partie des trois cavaliers"},
+            {"Bishops_Opening", "Ouverture du fou"}, {"Center_Game", "Partie du centre"}, {"Ponziani_Opening", "Partie Ponziani"},
+            {"Kings_Gambit", "Gambit du roi"}, {"Danish_Gambit", "Gambit danois"}, {"Kings_Pawn_Game", "Partie du pion roi"},
+            {"Kings_Knight_Opening", "Ouverture du cavalier roi"}, {"Queens_Pawn_Game", "Partie du pion dame"}, {"London_System", "Système de Londres"},
+            {"Trompowsky_Attack", "Attaque Trompowsky"}, {"Torre_Attack", "Attaque Torre"}, {"Richter-Veresov_Attack", "Attaque Richter-Veresov"},
+            {"Rapport-Jobava_System", "Système Rapport-Jobava"}, {"Blackmar-Diemer_Gambit", "Gambit Blackmar-Diemer"}, {"Catalan_Opening", "Ouverture catalane"},
+            {"English_Opening", "Partie anglaise"}, {"Reti_Opening", "Ouverture Réti"}, {"Zukertort_Opening", "Ouverture Zukertort"},
+            {"Kings_Indian_Attack", "Attaque est-indienne"}, {"Nimzo-Larsen_Attack", "Attaque Nimzo-Larsen"}, {"Bird_Opening", "Ouverture Bird"},
+            {"Hungarian_Opening", "Ouverture hongroise"}, {"Polish_Opening", "Ouverture polonaise"}, {"Grob_Opening", "Ouverture Grob"},
+            {"Vant_Kruijs_Opening", "Ouverture Van't Kruijs"}, {"Van_Geet_Opening", "Ouverture Van Geet"}, {"Mieses_Opening", "Ouverture Mieses"},
+            {"Saragossa_Opening", "Ouverture de Saragosse"},
+            {"#b", "Défenses des Noirs"},
+            {"Sicilian_Defense", "Défense sicilienne"}, {"French_Defense", "Défense française"}, {"Caro-Kann_Defense", "Défense Caro-Kann"},
+            {"Scandinavian_Defense", "Défense scandinave"}, {"Alekhine_Defense", "Défense Alekhine"}, {"Pirc_Defense", "Défense Pirc"},
+            {"Modern_Defense", "Défense moderne"}, {"Philidor_Defense", "Défense Philidor"}, {"Petrovs_Defense", "Défense Petrov"},
+            {"Nimzowitsch_Defense", "Défense Nimzowitsch"}, {"Owen_Defense", "Défense Owen"}, {"St_George_Defense", "Défense Saint-Georges"},
+            {"Czech_Defense", "Défense tchèque"}, {"Elephant_Gambit", "Gambit de l'éléphant"}, {"Latvian_Gambit", "Gambit letton"},
+            {"Englund_Gambit", "Gambit Englund"}, {"Kings_Gambit_Accepted", "Gambit du roi accepté"}, {"Kings_Gambit_Declined", "Gambit du roi refusé"},
+            {"Danish_Gambit_Accepted", "Gambit danois accepté"}, {"Blackmar-Diemer_Gambit_Accepted", "Gambit Blackmar-Diemer accepté"},
+            {"Queens_Gambit_Declined", "Gambit dame refusé"}, {"Queens_Gambit_Accepted", "Gambit dame accepté"}, {"Slav_Defense", "Défense slave"},
+            {"Semi-Slav_Defense", "Défense semi-slave"}, {"Tarrasch_Defense", "Défense Tarrasch"}, {"Indian_Defense", "Défense indienne"},
+            {"Kings_Indian_Defense", "Défense est-indienne"}, {"Nimzo-Indian_Defense", "Défense nimzo-indienne"}, {"Queens_Indian_Defense", "Défense ouest-indienne"},
+            {"Grunfeld_Defense", "Défense Grünfeld"}, {"Old_Indian_Defense", "Défense vieille-indienne"}, {"Benoni_Defense", "Défense Benoni"},
+            {"Dutch_Defense", "Défense hollandaise"}, {"English_Defense", "Défense anglaise"}, {"Horwitz_Defense", "Défense Horwitz"},
+            {"Mikenas_Defense", "Défense Mikenas"}, {"Rat_Defense", "Défense du rat"},
+    };
+    static final String[] OPENINGS = column(0), OPENING_LABELS = column(1);
 
-    static String difficulty(android.content.Context c) {
-        return c.getSharedPreferences("game", android.content.Context.MODE_PRIVATE).getString("difficulty", "normal");
+    private static String[] column(int i) {
+        String[] out = new String[OPENING_LIST.length];
+        for (int k = 0; k < out.length; k++) out[k] = OPENING_LIST[k][i];
+        return out;
     }
 
-    static String opening(android.content.Context c) {
-        return c.getSharedPreferences("game", android.content.Context.MODE_PRIVATE).getString("opening", "");
+    // The color to play ("" lets Lichess pick, half white).
+    static final String[] COLORS = {"", "white", "black"};
+    static final String[] COLOR_LABELS = {"Les deux", "Blancs", "Noirs"};
+
+    private static String pref(android.content.Context c, String key, String fallback) {
+        return c.getSharedPreferences("game", android.content.Context.MODE_PRIVATE).getString(key, fallback);
     }
+
+    static String difficulty(android.content.Context c) { return pref(c, "difficulty", "normal"); }
+    static String opening(android.content.Context c) { return pref(c, "opening", ""); }
+    static String color(android.content.Context c) { return pref(c, "color", ""); }
 
     /** The plain daily puzzle fits only the default choices. */
-    static boolean plain(android.content.Context c) { return difficulty(c).equals("normal") && opening(c).isEmpty(); }
+    static boolean plain(android.content.Context c) { return difficulty(c).equals("normal") && opening(c).isEmpty() && color(c).isEmpty(); }
 
     static String nextUrl(android.content.Context c) {
-        String d = difficulty(c), o = opening(c), q = "";
+        String d = difficulty(c), o = opening(c), col = color(c), q = "";
         if (!o.isEmpty()) q += "&angle=" + o;
         if (!d.equals("normal")) q += "&difficulty=" + d;
+        if (!col.isEmpty()) q += "&color=" + col;
         return q.isEmpty() ? NEXT : NEXT + "?" + q.substring(1);
     }
 

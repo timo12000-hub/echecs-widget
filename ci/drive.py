@@ -132,7 +132,17 @@ def find_text(t):
     return None
 
 
+def scroll(to_bottom):
+    for _ in range(3):
+        if to_bottom:
+            sh("shell", "input", "swipe", "540", "1900", "540", "500", "300")
+        else:
+            sh("shell", "input", "swipe", "540", "600", "540", "2000", "300")
+        time.sleep(0.8)
+
+
 def pick(label, currents=("Très facile", "Facile", "Normal", "Difficile", "Très difficile")):
+    scroll(True)   # the choices sit under the widgets
     for current in currents:
         xy = find_text(current)
         if xy:
@@ -141,7 +151,9 @@ def pick(label, currents=("Très facile", "Facile", "Normal", "Difficile", "Trè
     xy = find_text(label)
     check(xy is not None, "le choix « %s » est proposé" % label)
     if xy:
-        tap(xy, 12)
+        tap(xy, 2)
+    scroll(False)
+    time.sleep(10)
 
 
 def ratings(n):
@@ -188,6 +200,18 @@ try:
     check(any(l.endswith("200") for l in fetched("angle=Italian_Game")), "partie italienne : l'appli demande angle=Italian_Game à Lichess et reçoit un problème (%s)" % fetched("angle=Italian_Game")[:1])
 except Exception as e:
     check(False, "test d'ouverture : %r" % e)
+
+time.sleep(75)
+try:
+    pick("Noirs", ("Les deux",))
+    shot("14_camp_noirs")
+    time.sleep(5)
+    check(len(fetched("color=black")) > 0, "camp Noirs : l'appli demande color=black à Lichess (%s)" % fetched("color=black")[:1])
+    st = state()
+    if st.get("url", "none") != "none" and any(l.endswith("200") for l in fetched("color=black")):
+        check(st.get("flip") == "true", "camp Noirs : le problème se joue avec les noirs (échiquier retourné)")
+except Exception as e:
+    check(False, "test du camp : %r" % e)
 
 busy = [l for l in fetched("") if l.endswith("429")]
 report.append("info  refus « trop de demandes » de Lichess pendant le test : %d" % len(busy))
