@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Les mêmes couleurs que le widget Claude (mode clair) -->
+<resources>
+    <color name="ground">#E0C8FE</color>
+    <color name="ink">#261736</color>
+    <color name="soft">#523E68</color>
+    <color name="box">#D5B2FF</color>
+    <color name="accent">#5D258B</color>
+    <color name="on_accent">#FFFFFF</color>
+    <color name="sq_light">#F7F0FF</color>
+    <color name="sq_dark">#B9A3D4</color>
+    <color name="last_light">#F6E7A0</color>
+    <color name="last_dark">#E9CF6A</color>
+    <color name="sel_light">#A8DDB2</color>
+    <color name="sel_dark">#7FC08E</color>
+    <color name="dot">#7E5AA8</color>
+    <color name="empty">#1F261736</color>
+</resources>

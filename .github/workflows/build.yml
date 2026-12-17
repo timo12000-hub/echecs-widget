@@ -1,0 +1,48 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
+      - name: Licences Android
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+
+      - name: Compiler l'APK
+        run: gradle :app:assembleRelease --no-daemon
+
+      - name: Renommer
+        run: cp app/build/outputs/apk/release/app-release.apk Echecs.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Echecs-apk
+          path: Echecs.apk
+
+      - name: Publier la release (lien direct pour le téléphone)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v1.0.${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" Echecs.apk \
+            --title "Échecs $TAG" \
+            --notes "Widget d'échecs pour Android 12 ou plus récent. Ouvre Echecs.apk sur ton téléphone pour l'installer, puis ajoute le widget depuis l'écran d'accueil." \
+            --latest

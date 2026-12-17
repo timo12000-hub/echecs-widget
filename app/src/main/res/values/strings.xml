@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Échecs</string>
+    <string name="widget_name">Problèmes d\'échecs</string>
+    <string name="widget_description">Un problème d\'échecs Lichess à jouer sur l\'écran d\'accueil</string>
+</resources>

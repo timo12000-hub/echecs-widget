@@ -1,0 +1,35 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'fr.echecs.widget'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'fr.echecs.widget'
+        minSdk 31
+        targetSdk 35
+        versionCode = Integer.parseInt(System.getenv('GITHUB_RUN_NUMBER') ?: '1')
+        versionName = "1.0.${System.getenv('GITHUB_RUN_NUMBER') ?: '0'}"
+    }
+
+    signingConfigs {
+        // Clé fixe : chaque nouvel APK s'installe par-dessus l'ancien
+        shared {
+            storeFile file('echecs.keystore')
+            storePassword 'echecs123'
+            keyAlias 'echecs'
+            keyPassword 'echecs123'
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.shared
+        }
+        debug { signingConfig signingConfigs.shared }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

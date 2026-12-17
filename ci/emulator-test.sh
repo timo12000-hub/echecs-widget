@@ -1,0 +1,16 @@
+#!/bin/bash
+# Installe l'appli, laisse l'appli afficher son propre widget, puis joue des coups en touchant les cases.
+set -x
+OUT=ci/out; mkdir -p $OUT
+PKG=fr.echecs.widget
+adb install -r ci/app.apk
+adb shell appwidget grantbind --package $PKG --user 0
+adb logcat -c
+adb shell am start -W -n $PKG/.MainActivity
+sleep 10
+adb shell am force-stop $PKG
+adb shell am start -W -n $PKG/.MainActivity
+timeout 600 python3 ci/drive.py || echo "drive.py a échoué"
+adb logcat -d -s EchecsTest:* AndroidRuntime:E > $OUT/logcat.txt
+adb logcat -d > $OUT/logcat_complet.txt
+exit 0
