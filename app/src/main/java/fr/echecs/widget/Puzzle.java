@@ -121,6 +121,7 @@ final class Puzzle {
             c.setRequestProperty("Accept", "application/json");
             c.setRequestProperty("User-Agent", "EchecsWidget/1.0 (Android)");
             int code = c.getResponseCode();
+            android.util.Log.i("EchecsTest", "FETCH " + address + " -> " + code);
             if (code == 429) { busyUntil = System.currentTimeMillis() + 65_000; throw new Busy(); }
             if (code != 200) throw new Exception("HTTP " + code);
             try (InputStream in = c.getInputStream()) {

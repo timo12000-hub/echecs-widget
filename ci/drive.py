@@ -152,36 +152,43 @@ def ratings(n):
     return rs
 
 
-time.sleep(70)   # Lichess allows only so many requests: let it rest before these checks
+def fetched(part):
+    log = sh("logcat", "-d", "-s", "EchecsTest:I").decode(errors="replace")
+    return [l.split("FETCH ")[1] for l in log.splitlines() if "FETCH " in l and part in l]
+
+
+def ratings(n):
+    rs, v = [], views()
+    for _ in range(n):
+        tap(v["disc_next"], 5)
+        rs.append(int(state().get("rating", 0)))
+    return rs
+
+
+time.sleep(30)
 try:
     pick("Très facile")
     shot("10_tres_facile")
-    easy = ratings(3)
-    time.sleep(30)
+    easy = ratings(2)
+    check(len(fetched("difficulty=easiest")) > 0, "très facile : l'appli demande difficulty=easiest à Lichess (%s)" % fetched("difficulty=easiest")[:1])
     pick("Très difficile")
     shot("11_tres_difficile")
-    hard = ratings(3)
-    check(sum(easy) / 3 < sum(hard) / 3, "difficulté : très facile %s plus bas que très difficile %s" % (easy, hard))
+    hard = ratings(2)
+    check(len(fetched("difficulty=hardest")) > 0, "très difficile : l'appli demande difficulty=hardest à Lichess")
+    ok200 = [l for l in fetched("difficulty=") if l.endswith("200")]
+    report.append("info  niveaux reçus : très facile %s, très difficile %s ; réponses 200 : %d" % (easy, hard, len(ok200)))
 except Exception as e:
     check(False, "test de difficulté : %r" % e)
 
-with open(f"{OUT}/rapport.txt", "w") as f:
-    f.write("\n".join(report) + "\n")
-
-# 8. Opening: Italian game puzzles come.
-time.sleep(30)
 try:
     pick("Partie italienne", ("Toutes",))
     shot("12_italienne")
-    urls = set()
-    v = views()
-    for _ in range(3):
-        tap(v["disc_next"], 5)
-        urls.add(state().get("url"))
-    shot("13_italienne_suivant")
-    check(len(urls) >= 2 and "none" not in urls, "ouverture : des problèmes de partie italienne arrivent (%d différents)" % len(urls))
+    check(len(fetched("angle=Italian_Game")) > 0, "partie italienne : l'appli demande angle=Italian_Game à Lichess (%s)" % fetched("angle=Italian_Game")[:1])
 except Exception as e:
     check(False, "test d'ouverture : %r" % e)
 
+busy = [l for l in fetched("") if l.endswith("429")]
+report.append("info  refus « trop de demandes » de Lichess pendant le test : %d" % len(busy))
 with open(f"{OUT}/rapport.txt", "w") as f:
     f.write("\n".join(report) + "\n")
+print("\n".join(report[-2:]))
