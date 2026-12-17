@@ -1,0 +1,22 @@
+OK    un problème Lichess est chargé (https://lichess.org/training/qk5tG)
+OK    les 64 cases sont présentes dans le widget
+OK    des problèmes sont gardés d'avance (file : 4)
+OK    Indice : la pièce à jouer s'éclaire
+OK    Masquer : l'indice s'éteint
+OK    toucher une pièce la sélectionne
+OK    un mauvais coup est refusé et compté
+OK    résolu : le problème suivant arrive tout seul
+OK    bilan : rouge (une erreur avant de trouver)
+OK    bilan : vert (résolu sans erreur)
+OK    message Bravo affiché
+OK    la flèche passe à un autre problème
+OK    le choix « Très facile » est proposé
+OK    très facile : l'appli demande difficulty=easiest à Lichess (['https://lichess.org/api/puzzle/next?difficulty=easiest -> 200'])
+OK    le choix « Très difficile » est proposé
+OK    très difficile : l'appli demande difficulty=hardest à Lichess
+OK    le choix « Partie italienne » est proposé
+ÉCHEC partie italienne : l'appli demande angle=Italian_Game à Lichess et reçoit un problème (['https://lichess.org/api/puzzle/next?angle=Italian_Game&difficulty=hardest -> 429'])
+OK    le choix « Noirs » est proposé
+OK    camp Noirs : l'appli demande color=black à Lichess (['https://lichess.org/api/puzzle/next?angle=Italian_Game&difficulty=hardest&color=black -> 429'])
+OK    camp Noirs : l'appli demande color=black à Lichess (['https://lichess.org/api/puzzle/next?angle=Italian_Game&difficulty=hardest&color=black -> 429'])
+info  refus « trop de demandes » de Lichess pendant le test : 3

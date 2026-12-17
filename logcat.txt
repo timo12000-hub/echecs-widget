@@ -1,0 +1,72 @@
+--------- beginning of main
+12-17 16:28:17.491  3355  3684 I EchecsTest: FETCH https://lichess.org/api/puzzle/daily -> 200
+12-17 16:28:17.525  3355  3684 I EchecsTest: STATE url=https://lichess.org/training/qk5tG rating=1949 step=0 sel=-1 misses=0 msg=null hint=false solved=0 queue=0 results= flip=false sol=38,39 alt=8,1
+12-17 16:28:18.742  3355  3684 I EchecsTest: FETCH https://lichess.org/api/puzzle/next -> 200
+12-17 16:28:20.044  3355  3684 I EchecsTest: FETCH https://lichess.org/api/puzzle/next -> 200
+12-17 16:28:21.149  3355  3684 I EchecsTest: FETCH https://lichess.org/api/puzzle/next -> 200
+12-17 16:28:22.149  3355  3684 I EchecsTest: FETCH https://lichess.org/api/puzzle/next -> 200
+12-17 16:28:22.224  3355  3684 I EchecsTest: STATE url=https://lichess.org/training/qk5tG rating=1949 step=0 sel=-1 misses=0 msg=null hint=false solved=0 queue=4 results= flip=false sol=38,39 alt=8,1
+12-17 16:28:23.383  3355  3684 I EchecsTest: FETCH https://lichess.org/api/puzzle/daily -> 200
+12-17 16:28:23.525  3355  3684 I EchecsTest: STATE url=https://lichess.org/training/qk5tG rating=1949 step=0 sel=-1 misses=0 msg=null hint=false solved=0 queue=4 results= flip=false sol=38,39 alt=8,1
+12-17 16:28:24.214  3355  3684 I EchecsTest: STATE url=https://lichess.org/training/qk5tG rating=1949 step=0 sel=-1 misses=0 msg=null hint=false solved=0 queue=4 results= flip=false sol=38,39 alt=8,1
+12-17 16:28:24.569  3355  3684 I EchecsTest: FETCH https://lichess.org/api/puzzle/daily -> 200
+12-17 16:28:24.634  3355  3684 I EchecsTest: STATE url=https://lichess.org/training/qk5tG rating=1949 step=0 sel=-1 misses=0 msg=null hint=false solved=0 queue=4 results= flip=false sol=38,39 alt=8,1
+12-17 16:28:24.907  3355  3684 I EchecsTest: STATE url=https://lichess.org/training/qk5tG rating=1949 step=0 sel=-1 misses=0 msg=null hint=false solved=0 queue=4 results= flip=false sol=38,39 alt=8,1
+12-17 16:28:25.150  3355  3684 I EchecsTest: FETCH https://lichess.org/api/puzzle/daily -> 200
+12-17 16:28:25.213  3355  3684 I EchecsTest: STATE url=https://lichess.org/training/qk5tG rating=1949 step=0 sel=-1 misses=0 msg=null hint=false solved=0 queue=4 results= flip=false sol=38,39 alt=8,1
+12-17 16:28:25.459  3355  3684 I EchecsTest: STATE url=https://lichess.org/training/qk5tG rating=1949 step=0 sel=-1 misses=0 msg=null hint=false solved=0 queue=4 results= flip=false sol=38,39 alt=8,1
+12-17 16:28:31.276  4438  4594 I EchecsTest: FETCH https://lichess.org/api/puzzle/daily -> 200
+12-17 16:28:31.348  4438  4594 I EchecsTest: STATE url=https://lichess.org/training/qk5tG rating=1949 step=0 sel=-1 misses=0 msg=null hint=false solved=0 queue=4 results= flip=false sol=38,39 alt=8,1
+12-17 16:28:31.754  4438  4594 I EchecsTest: STATE url=https://lichess.org/training/qk5tG rating=1949 step=0 sel=-1 misses=0 msg=null hint=false solved=0 queue=4 results= flip=false sol=38,39 alt=8,1
+12-17 16:28:45.412  4438  4438 I EchecsTest: STATE url=https://lichess.org/training/qk5tG rating=1949 step=0 sel=-1 misses=0 msg=null hint=true solved=0 queue=4 results= flip=false sol=38,39 alt=8,1
+12-17 16:28:47.948  4438  4438 I EchecsTest: STATE url=https://lichess.org/training/qk5tG rating=1949 step=0 sel=-1 misses=0 msg=null hint=false solved=0 queue=4 results= flip=false sol=38,39 alt=8,1
+12-17 16:28:50.093  4438  4438 I EchecsTest: STATE url=https://lichess.org/training/qk5tG rating=1949 step=0 sel=8 misses=0 msg=null hint=false solved=0 queue=4 results= flip=false sol=38,39 alt=8,1
+12-17 16:28:52.595  4438  4438 I EchecsTest: STATE url=https://lichess.org/training/qk5tG rating=1949 step=0 sel=-1 misses=1 msg=miss hint=false solved=0 queue=4 results= flip=false sol=38,39 alt=8,1
+12-17 16:28:59.633  4438  4438 I EchecsTest: STATE url=https://lichess.org/training/qk5tG rating=1949 step=0 sel=38 misses=1 msg=null hint=false solved=0 queue=4 results= flip=false sol=38,39 alt=8,1
+12-17 16:29:01.168  4438  4438 I EchecsTest: STATE url=https://lichess.org/training/qk5tG rating=1949 step=2 sel=-1 misses=1 msg=ok hint=false solved=0 queue=4 results= flip=false sol=8,44 alt=8,1
+12-17 16:29:06.895  4438  4438 I EchecsTest: STATE url=https://lichess.org/training/qk5tG rating=1949 step=2 sel=8 misses=1 msg=null hint=false solved=0 queue=4 results= flip=false sol=8,44 alt=8,1
+12-17 16:29:08.478  4438  4438 I EchecsTest: STATE url=https://lichess.org/training/qk5tG rating=1949 step=4 sel=-1 misses=1 msg=ok hint=false solved=0 queue=4 results= flip=false sol=39,31 alt=13,4
+12-17 16:29:14.309  4438  4438 I EchecsTest: STATE url=https://lichess.org/training/qk5tG rating=1949 step=4 sel=39 misses=1 msg=null hint=false solved=0 queue=4 results= flip=false sol=39,31 alt=13,4
+12-17 16:29:15.860  4438  4438 I EchecsTest: STATE url=https://lichess.org/training/oqbDN rating=1540 step=0 sel=-1 misses=0 msg=solved hint=false solved=1 queue=3 results=0 flip=false sol=10,13 alt=10,1
+12-17 16:29:22.340  4438  4438 I EchecsTest: STATE url=https://lichess.org/training/oqbDN rating=1540 step=0 sel=10 misses=0 msg=null hint=false solved=1 queue=3 results=0 flip=false sol=10,13 alt=10,1
+12-17 16:29:23.881  4438  4438 I EchecsTest: STATE url=https://lichess.org/training/oqbDN rating=1540 step=2 sel=-1 misses=0 msg=ok hint=false solved=1 queue=3 results=0 flip=false sol=58,2 alt=47,39
+12-17 16:29:30.024  4438  4438 I EchecsTest: STATE url=https://lichess.org/training/oqbDN rating=1540 step=2 sel=58 misses=0 msg=null hint=false solved=1 queue=3 results=0 flip=false sol=58,2 alt=47,39
+12-17 16:29:31.583  4438  4438 I EchecsTest: STATE url=https://lichess.org/training/oqbDN rating=1540 step=4 sel=-1 misses=0 msg=ok hint=false solved=1 queue=3 results=0 flip=false sol=2,4 alt=2,0
+12-17 16:29:37.115  4438  4438 I EchecsTest: STATE url=https://lichess.org/training/oqbDN rating=1540 step=4 sel=2 misses=0 msg=null hint=false solved=1 queue=3 results=0 flip=false sol=2,4 alt=2,0
+12-17 16:29:38.644  4438  4438 I EchecsTest: STATE url=https://lichess.org/training/oqbDN rating=1540 step=6 sel=-1 misses=0 msg=ok hint=false solved=1 queue=3 results=0 flip=false sol=61,5 alt=4,0
+12-17 16:29:44.059  4438  4438 I EchecsTest: STATE url=https://lichess.org/training/oqbDN rating=1540 step=6 sel=61 misses=0 msg=null hint=false solved=1 queue=3 results=0 flip=false sol=61,5 alt=4,0
+12-17 16:29:45.580  4438  4438 I EchecsTest: STATE url=https://lichess.org/training/1QMsL rating=1370 step=0 sel=-1 misses=0 msg=solved hint=false solved=2 queue=2 results=01 flip=false sol=9,41 alt=9,1
+12-17 16:29:51.342  4438  4438 I EchecsTest: STATE url=https://lichess.org/training/d9N4U rating=1499 step=0 sel=-1 misses=0 msg=null hint=false solved=2 queue=1 results=01 flip=false sol=29,23 alt=29,12
+12-17 16:29:51.733  4438  4594 I EchecsTest: FETCH https://lichess.org/api/puzzle/next -> 200
+12-17 16:29:52.689  4438  4594 I EchecsTest: FETCH https://lichess.org/api/puzzle/next -> 200
+12-17 16:29:53.640  4438  4594 I EchecsTest: FETCH https://lichess.org/api/puzzle/next -> 200
+12-17 16:29:53.661  4438  4594 I EchecsTest: STATE url=https://lichess.org/training/d9N4U rating=1499 step=0 sel=-1 misses=0 msg=null hint=false solved=2 queue=4 results=01 flip=false sol=29,23 alt=29,12
+12-17 16:30:39.830  4438  4594 I EchecsTest: FETCH https://lichess.org/api/puzzle/next?difficulty=easiest -> 200
+12-17 16:30:39.851  4438  4594 I EchecsTest: STATE url=https://lichess.org/training/T7xZD rating=785 step=0 sel=-1 misses=0 msg=null hint=false solved=2 queue=0 results=01 flip=false sol=6,46 alt=6,0
+12-17 16:30:40.255  4438  4594 I EchecsTest: FETCH https://lichess.org/api/puzzle/next?difficulty=easiest -> 200
+12-17 16:30:41.226  4438  4594 I EchecsTest: FETCH https://lichess.org/api/puzzle/next?difficulty=easiest -> 200
+12-17 16:30:42.180  4438  4594 I EchecsTest: FETCH https://lichess.org/api/puzzle/next?difficulty=easiest -> 200
+12-17 16:30:43.155  4438  4594 I EchecsTest: FETCH https://lichess.org/api/puzzle/next?difficulty=easiest -> 200
+12-17 16:30:43.171  4438  4594 I EchecsTest: STATE url=https://lichess.org/training/T7xZD rating=785 step=0 sel=-1 misses=0 msg=null hint=false solved=2 queue=4 results=01 flip=false sol=6,46 alt=6,0
+12-17 16:30:57.402  4438  4438 I EchecsTest: STATE url=https://lichess.org/training/POCz3 rating=1083 step=0 sel=-1 misses=0 msg=null hint=false solved=2 queue=3 results=01 flip=false sol=59,3 alt=47,39
+12-17 16:31:02.472  4438  4438 I EchecsTest: STATE url=https://lichess.org/training/8uTlH rating=672 step=0 sel=-1 misses=0 msg=null hint=false solved=2 queue=2 results=01 flip=false sol=28,14 alt=25,11
+12-17 16:31:17.666  4438  4594 I EchecsTest: FETCH https://lichess.org/api/puzzle/next?difficulty=hardest -> 200
+12-17 16:31:17.679  4438  4594 I EchecsTest: STATE url=https://lichess.org/training/Y9krM rating=2097 step=0 sel=-1 misses=0 msg=null hint=false solved=2 queue=0 results=01 flip=true sol=58,34 alt=3,0
+12-17 16:31:17.860  4438  4594 I EchecsTest: FETCH https://lichess.org/api/puzzle/next?difficulty=hardest -> 200
+12-17 16:31:18.848  4438  4594 I EchecsTest: FETCH https://lichess.org/api/puzzle/next?difficulty=hardest -> 200
+12-17 16:31:19.846  4438  4594 I EchecsTest: FETCH https://lichess.org/api/puzzle/next?difficulty=hardest -> 200
+12-17 16:31:20.922  4438  4594 I EchecsTest: FETCH https://lichess.org/api/puzzle/next?difficulty=hardest -> 429
+12-17 16:31:20.923  4438  4594 W EchecsTest: topUp: fr.echecs.widget.Puzzle$Busy: Lichess busy
+12-17 16:31:20.925  4438  4594 I EchecsTest: STATE url=https://lichess.org/training/Y9krM rating=2097 step=0 sel=-1 misses=0 msg=null hint=false solved=2 queue=3 results=01 flip=true sol=58,34 alt=3,0
+12-17 16:31:34.945  4438  4438 I EchecsTest: STATE url=https://lichess.org/training/G86fK rating=2149 step=0 sel=-1 misses=0 msg=null hint=false solved=2 queue=2 results=01 flip=false sol=23,7 alt=23,14
+12-17 16:31:40.016  4438  4438 I EchecsTest: STATE url=https://lichess.org/training/Iyia2 rating=1877 step=0 sel=-1 misses=0 msg=null hint=false solved=2 queue=1 results=01 flip=true sol=24,60 alt=1,0
+12-17 16:31:40.043  4438  4594 W EchecsTest: topUp: fr.echecs.widget.Puzzle$Busy: Lichess busy
+12-17 16:31:40.044  4438  4594 I EchecsTest: STATE url=https://lichess.org/training/Iyia2 rating=1877 step=0 sel=-1 misses=0 msg=null hint=false solved=2 queue=1 results=01 flip=true sol=24,60 alt=1,0
+12-17 16:33:10.378  4438  4594 I EchecsTest: FETCH https://lichess.org/api/puzzle/next?angle=Italian_Game&difficulty=hardest -> 429
+12-17 16:33:10.379  4438  4594 W EchecsTest: choice: fr.echecs.widget.Puzzle$Busy: Lichess busy
+12-17 16:33:10.418  4438  4594 W EchecsTest: topUp: fr.echecs.widget.Puzzle$Busy: Lichess busy
+12-17 16:33:10.420  4438  4594 I EchecsTest: STATE url=https://lichess.org/training/Iyia2 rating=1877 step=0 sel=-1 misses=0 msg=busy hint=false solved=2 queue=0 results=01 flip=true sol=24,60 alt=1,0
+12-17 16:34:55.339  4438  4594 I EchecsTest: FETCH https://lichess.org/api/puzzle/next?angle=Italian_Game&difficulty=hardest&color=black -> 429
+12-17 16:34:55.339  4438  4594 W EchecsTest: choice: fr.echecs.widget.Puzzle$Busy: Lichess busy
+12-17 16:34:55.369  4438  4594 W EchecsTest: topUp: fr.echecs.widget.Puzzle$Busy: Lichess busy
+12-17 16:34:55.370  4438  4594 I EchecsTest: STATE url=https://lichess.org/training/Iyia2 rating=1877 step=0 sel=-1 misses=0 msg=busy hint=false solved=2 queue=0 results=01 flip=true sol=24,60 alt=1,0
